@@ -9,7 +9,7 @@ const roles = [
   "JavaScript Specialist",
   "MERN Stack Developer",
   "Backend Engineer",
-  "Frontend Engineer"
+  "Frontend Engineer",
 ];
 
 const typingSpeed = 100;
@@ -255,6 +255,8 @@ export default function Hero() {
                       <span className="text-emerald-400">'Bootstrap'</span>,{" "}
                       <span className="text-emerald-400">'Node JS'</span>,{" "}
                       <span className="text-emerald-400">'Docker'</span>,{" "}
+                      <span className="text-emerald-400">'PostgreSQL'</span>,{" "}
+                      <span className="text-emerald-400">'Prisma'</span>,{" "}
                       <span className="text-emerald-400">'Git & Github'</span>
                       <span className="text-blue-400">]</span>,
                     </div>

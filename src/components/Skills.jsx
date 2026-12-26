@@ -1,12 +1,6 @@
 import { motion } from "framer-motion";
 import { Layers, Database, Compass, CheckCircle } from "lucide-react";
-import {
-  fadeUp,
-  stagger,
-  EASE_OUT,
-  lift,
-  useHoverable,
-} from "../lib/motion";
+import { fadeUp, stagger, EASE_OUT, lift, useHoverable } from "../lib/motion";
 
 export default function Skills() {
   const hoverable = useHoverable();
@@ -30,6 +24,7 @@ export default function Skills() {
         { name: "Node.js", level: "72%" },
         { name: "Express", level: "80%" },
         { name: "MongoDB", level: "87%" },
+        { name: "PostgreSQL", level: "65%" },
         { name: "Socket.IO", level: "80%" },
         { name: "REST APIs", level: "90%" },
       ],

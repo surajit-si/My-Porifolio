@@ -21,11 +21,12 @@ export default function Terminal() {
     { type: "output", text: "" },
   ]);
 
-  const terminalEndRef = useRef(null);
+  const logRef = useRef(null);
   const inputRef = useRef(null);
 
   const scrollToBottom = () => {
-    terminalEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    const log = logRef.current;
+    if (log) log.scrollTop = log.scrollHeight;
   };
 
   useEffect(() => {
@@ -73,26 +74,32 @@ Status: Open for Freelance, Internships & Full-time opportunities.`;
 - Languages: JavaScript, TypeScript, HTML5, CSS3
 - Frontend: React, NextJS, Redux, Tailwind CSS, Bootstrap, Framer Motion
 - Backend:  Node.js, Express, RESTful APIs, Socket.IO
-- Database: MongoDB, Mongoose, dynamic aggregations, Cloudinary
+- Database: MongoDB, Mongoose, PostgreSQL, Prisma, dynamic aggregations, Cloudinary
 - Tools & Devlopment:   Docker, Git, GitHub, NPM, Postman, Vercel, Netlify, ENV`;
           break;
         case "projects":
           output = `Featured Project Showcase:
 --------------------------
-1. Chatrix
+   1. BookLedger
+   - Library management system.
+
+   - Source Code: https://github.com/surajit-si/BookLedger
+   - Live Site: https://book-ledger-woad.vercel.app/
+
+   2. Chatrix
    - Real-time messaging platform built with React, NodeJS, Express, MongoDB, Socket.IO, Cloudinary, JWT, and authentication.
 
    - Frontend Source: https://github.com/surajit-si/Frontend-Chatrix-Modern-Real-Time-Communication-Platform
    - Backend Source: https://github.com/surajit-si/Backend-Chatrix-Modern-Real-Time-Communication-Platform
    - Live Site: https://chatrix-app.netlify.app/
 
-   2. Advanced Todo App
+   3 Advanced Todo App
       - A todo app with local storage and database both features. If signed in, it will use database, but if not, it will use local storage.
 
       Souece Code: https://github.com/surajit-si/Advanced-Todo-App
       Live Site: https://surajit-todo-one.vercel.app/
 
-  3. Iron Syndicate
+  4. Iron Syndicate
      - Premium Boutique Strength Gym landing page featuring live occupancy feeds and raw styling.
      - Source Code: https://github.com/surajit-si/Gym-Landing-Page
      - Live Site: https://ironsyndicate-app.netlify.app/`;
@@ -187,7 +194,10 @@ Status: Open for Freelance, Internships & Full-time opportunities.`;
           </div>
 
           {/* Body Logs */}
-          <div className="flex-1 p-6 overflow-y-auto font-mono text-xs sm:text-sm text-left space-y-3 custom-scrollbar">
+          <div
+            ref={logRef}
+            className="flex-1 p-6 overflow-y-auto font-mono text-xs sm:text-sm text-left space-y-3 custom-scrollbar"
+          >
             <AnimatePresence initial={false}>
               {history.map((log, idx) => (
                 <motion.div
@@ -210,7 +220,6 @@ Status: Open for Freelance, Internships & Full-time opportunities.`;
                 </motion.div>
               ))}
             </AnimatePresence>
-            <div ref={terminalEndRef} />
           </div>
 
           {/* Interactive Shell Input Line */}
