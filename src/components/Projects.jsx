@@ -1,22 +1,34 @@
 import { motion } from "framer-motion";
-import {
-  Briefcase,
-  ExternalLink,
-  Code,
-  CheckCircle,
-} from "lucide-react";
+import { Briefcase, ExternalLink, Code, CheckCircle } from "lucide-react";
 import { GithubIcon } from "./BrandIcons";
-import {
-  fadeUp,
-  stagger,
-  EASE_OUT,
-  lift,
-  useHoverable,
-} from "../lib/motion";
+import { fadeUp, stagger, EASE_OUT, lift, useHoverable } from "../lib/motion";
 
 export default function Projects() {
   const hoverable = useHoverable();
   const projects = [
+    {
+      title: "BookLedger",
+      subtitle: "Library management system.",
+      desc: "A real life library management system apps with admin, staff, and member With authentication and authorization, database sync etc.",
+      tags: [
+        "NextJS",
+        "Framer Motion",
+        "TypeScript",
+        "React",
+        "Tailwind CSS",
+        "PostgreSQL",
+        "Prisma",
+        "Redux Toolkit",
+      ],
+      github: "https://github.com/surajit-si/BookLedger",
+      live: "https://book-ledger-woad.vercel.app/",
+      image: "/BookLedger.png",
+      features: [
+        "Staff and Admin can add, edit and delete book.",
+        "Secure user authentication using JWT and secure cookies.",
+        "Staff and Admin can Authorate users and give them a member rank.",
+      ],
+    },
     {
       title: "Chatrix",
       subtitle: "Real-time Chat App",
