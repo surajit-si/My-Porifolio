@@ -1,9 +1,11 @@
-import React, { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   Terminal as TerminalIcon,
   ShieldCheck,
   ChevronRight,
 } from "lucide-react";
+import { fadeUp, stagger, EASE_OUT } from "../lib/motion";
 
 export default function Terminal() {
   const [input, setInput] = useState("");
@@ -48,7 +50,7 @@ export default function Terminal() {
         return;
       }
 
-      let output = "";
+      let output;
 
       switch (command) {
         case "help":
@@ -83,15 +85,13 @@ Status: Open for Freelance, Internships & Full-time opportunities.`;
    - Frontend Source: https://github.com/surajit-si/Frontend-Chatrix-Modern-Real-Time-Communication-Platform
    - Backend Source: https://github.com/surajit-si/Backend-Chatrix-Modern-Real-Time-Communication-Platform
    - Live Site: https://chatrix-app.netlify.app/
-   
-   
+
    2. Advanced Todo App
       - A todo app with local storage and database both features. If signed in, it will use database, but if not, it will use local storage.
-      
+
       Souece Code: https://github.com/surajit-si/Advanced-Todo-App
       Live Site: https://surajit-todo-one.vercel.app/
-      
-      
+
   3. Iron Syndicate
      - Premium Boutique Strength Gym landing page featuring live occupancy feeds and raw styling.
      - Source Code: https://github.com/surajit-si/Gym-Landing-Page
@@ -106,7 +106,6 @@ Status: Open for Freelance, Internships & Full-time opportunities.`;
 - LinkedIn:  https://www.linkedin.com/in/surajit-si-682bb03a2/`;
           break;
         case "":
-          output = "";
           break;
         default:
           output = `Command not found: '${command}'. Type 'help' to show all valid commands.`;
@@ -131,23 +130,45 @@ Status: Open for Freelance, Internships & Full-time opportunities.`;
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <div className="flex flex-col items-start text-left mb-12 space-y-3">
-          <div className="flex items-center gap-2 text-accent-teal text-sm font-semibold tracking-wider font-mono">
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.3 }}
+          variants={stagger}
+          className="flex flex-col items-start text-left mb-12 space-y-3"
+        >
+          <motion.div
+            variants={fadeUp}
+            className="flex items-center gap-2 text-accent-teal text-sm font-semibold tracking-wider font-mono"
+          >
             <TerminalIcon className="w-4 h-4" />
             <span>04 // SHELL INTERACTION</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
+          </motion.div>
+          <motion.h2
+            variants={fadeUp}
+            className="text-3xl sm:text-4xl font-bold text-white tracking-tight"
+          >
             Developer Console Shell
-          </h2>
-          <p className="text-gray-400 text-sm max-w-md text-left">
+          </motion.h2>
+          <motion.p
+            variants={fadeUp}
+            className="text-gray-400 text-sm max-w-md text-left"
+          >
             Interact with the portfolio directly using a mock Linux shell
             command prompt.
-          </p>
-          <div className="w-20 h-[3px] bg-accent-teal rounded-full"></div>
-        </div>
+          </motion.p>
+          <motion.div
+            variants={fadeUp}
+            className="w-20 h-[3px] bg-accent-teal rounded-full"
+          ></motion.div>
+        </motion.div>
 
         {/* Terminal Window */}
-        <div
+        <motion.div
+          initial={{ opacity: 0, y: 24, scale: 0.97 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.6, ease: EASE_OUT }}
           onClick={focusInput}
           className="glass rounded-2xl overflow-hidden border border-white/10 shadow-2xl flex flex-col h-[450px] cursor-text bg-gray-950/75"
         >
@@ -167,17 +188,28 @@ Status: Open for Freelance, Internships & Full-time opportunities.`;
 
           {/* Body Logs */}
           <div className="flex-1 p-6 overflow-y-auto font-mono text-xs sm:text-sm text-left space-y-3 custom-scrollbar">
-            {history.map((log, idx) => (
-              <div key={idx} className="whitespace-pre-wrap leading-relaxed">
-                {log.type === "input" ? (
-                  <span className="text-accent-teal font-semibold">
-                    {log.text}
-                  </span>
-                ) : (
-                  <span className="text-gray-300">{log.text}</span>
-                )}
-              </div>
-            ))}
+            <AnimatePresence initial={false}>
+              {history.map((log, idx) => (
+                <motion.div
+                  key={idx}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{
+                    opacity: 1,
+                    y: 0,
+                    transition: { duration: 0.25, ease: EASE_OUT },
+                  }}
+                  className="whitespace-pre-wrap leading-relaxed"
+                >
+                  {log.type === "input" ? (
+                    <span className="text-accent-teal font-semibold">
+                      {log.text}
+                    </span>
+                  ) : (
+                    <span className="text-gray-300">{log.text}</span>
+                  )}
+                </motion.div>
+              ))}
+            </AnimatePresence>
             <div ref={terminalEndRef} />
           </div>
 
@@ -202,7 +234,7 @@ Status: Open for Freelance, Internships & Full-time opportunities.`;
             />
             <span className="terminal-cursor"></span>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

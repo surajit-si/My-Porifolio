@@ -1,6 +1,14 @@
-import React, { useState } from "react";
+import { useState } from "react";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Mail, Send, Copy, Check, MessageSquare } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "./BrandIcons";
+import {
+  fadeUp,
+  stagger,
+  EASE_OUT,
+  lift,
+  useHoverable,
+} from "../lib/motion";
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -10,6 +18,8 @@ export default function Contact() {
   });
   const [copied, setCopied] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const hoverable = useHoverable();
+  const reduce = useReducedMotion();
 
   const handleCopyEmail = () => {
     navigator.clipboard.writeText("i.am.surajit.si@gmail.com");
@@ -36,6 +46,9 @@ export default function Contact() {
     }
   };
 
+  const socialCard =
+    "p-5 glass rounded-2xl border border-white/5 bg-gray-900/10 hover-glow flex flex-col items-start space-y-3";
+
   return (
     <section
       id="contact"
@@ -46,31 +59,55 @@ export default function Contact() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <div className="flex flex-col items-start text-left mb-16 space-y-3">
-          <div className="flex items-center gap-2 text-accent-teal text-sm font-semibold tracking-wider font-mono">
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.3 }}
+          variants={stagger}
+          className="flex flex-col items-start text-left mb-16 space-y-3"
+        >
+          <motion.div
+            variants={fadeUp}
+            className="flex items-center gap-2 text-accent-teal text-sm font-semibold tracking-wider font-mono"
+          >
             <MessageSquare className="w-4 h-4" />
             <span>05 // GET IN TOUCH</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
+          </motion.div>
+          <motion.h2
+            variants={fadeUp}
+            className="text-3xl sm:text-4xl font-bold text-white tracking-tight"
+          >
             Connect With Me
-          </h2>
-          <div className="w-20 h-[3px] bg-accent-teal rounded-full"></div>
-        </div>
+          </motion.h2>
+          <motion.div
+            variants={fadeUp}
+            className="w-20 h-[3px] bg-accent-teal rounded-full"
+          ></motion.div>
+        </motion.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
           {/* Contact Details cards */}
-          <div className="lg:col-span-5 flex flex-col space-y-6 text-left">
-            <h3 className="text-2xl font-bold text-white">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.2 }}
+            variants={stagger}
+            className="lg:col-span-5 flex flex-col space-y-6 text-left"
+          >
+            <motion.h3 variants={fadeUp} className="text-2xl font-bold text-white">
               Let's build something awesome
-            </h3>
-            <p className="text-gray-400 leading-relaxed text-sm sm:text-base">
+            </motion.h3>
+            <motion.p variants={fadeUp} className="text-gray-400 leading-relaxed text-sm sm:text-base">
               I am open to projects, contract works, full stack roles, or
               general developer networking. Drop me a mail or ping my LinkedIn,
               and I will get back to you within 24 hours.
-            </p>
+            </motion.p>
 
             {/* Email Copier Card */}
-            <div className="p-5 glass rounded-2xl border border-white/5 bg-gray-900/10 flex items-center justify-between">
+            <motion.div
+              variants={fadeUp}
+              className="p-5 glass rounded-2xl border border-white/5 bg-gray-900/10 flex items-center justify-between"
+            >
               <div className="flex items-center gap-3">
                 <div className="p-2.5 rounded-xl bg-accent-teal/10 border border-accent-teal/20 text-accent-teal">
                   <Mail className="w-5 h-5" />
@@ -84,26 +121,43 @@ export default function Contact() {
               </div>
               <button
                 onClick={handleCopyEmail}
-                className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white transition-colors"
+                className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white transition-colors duration-200"
                 title="Copy to Clipboard"
+                aria-label="Copy email address"
               >
-                {copied ? (
-                  <Check className="w-4 h-4 text-emerald-400" />
-                ) : (
-                  <Copy className="w-4 h-4" />
-                )}
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.span
+                    key={copied ? "check" : "copy"}
+                    initial={{ opacity: 0, scale: 0.7 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.7 }}
+                    transition={{ duration: 0.15, ease: EASE_OUT }}
+                    className="inline-flex"
+                  >
+                    {copied ? (
+                      <Check className="w-4 h-4 text-emerald-400" />
+                    ) : (
+                      <Copy className="w-4 h-4" />
+                    )}
+                  </motion.span>
+                </AnimatePresence>
               </button>
-            </div>
+            </motion.div>
 
             {/* Social Links Cards */}
-            <div className="grid grid-cols-2 gap-4">
-              <a
+            <motion.div variants={fadeUp} className="grid grid-cols-2 gap-4">
+              <motion.a
                 href="https://github.com/surajit-si"
                 target="_blank"
                 rel="noreferrer"
-                className="p-5 glass rounded-2xl border border-white/5 bg-gray-900/10 hover-glow transition-all duration-300 flex flex-col items-start space-y-3"
+                className={socialCard}
+                whileHover={
+                  hoverable
+                    ? { ...lift(3), transition: lift(3).transition }
+                    : undefined
+                }
               >
-                <div className="p-2.5 rounded-xl bg-white/5 border border-white/10 text-gray-400 group-hover:text-white">
+                <div className="p-2.5 rounded-xl bg-white/5 border border-white/10 text-gray-400">
                   <GithubIcon className="w-5 h-5" />
                 </div>
                 <div>
@@ -112,13 +166,18 @@ export default function Contact() {
                     GitHub Profile
                   </p>
                 </div>
-              </a>
+              </motion.a>
 
-              <a
+              <motion.a
                 href="https://www.linkedin.com/in/surajit-si-682bb03a2/"
                 target="_blank"
                 rel="noreferrer"
-                className="p-5 glass rounded-2xl border border-white/5 bg-gray-900/10 hover-glow transition-all duration-300 flex flex-col items-start space-y-3"
+                className={socialCard}
+                whileHover={
+                  hoverable
+                    ? { ...lift(3), transition: lift(3).transition }
+                    : undefined
+                }
               >
                 <div className="p-2.5 rounded-xl bg-white/5 border border-white/10 text-gray-400">
                   <LinkedinIcon className="w-5 h-5" />
@@ -131,26 +190,54 @@ export default function Contact() {
                     LinkedIn Profile
                   </p>
                 </div>
-              </a>
-            </div>
-          </div>
+              </motion.a>
+            </motion.div>
+          </motion.div>
 
           {/* Form Card */}
-          <div className="lg:col-span-7">
-            <div className="p-6 sm:p-8 glass rounded-3xl border border-white/5 bg-gray-900/5 shadow-2xl relative">
-              {submitted && (
-                <div className="absolute inset-0 bg-gray-950/90 backdrop-blur-sm rounded-3xl flex flex-col items-center justify-center space-y-3 z-20 transition-all duration-300">
-                  <div className="w-12 h-12 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center animate-bounce">
-                    <Check className="w-6 h-6" />
-                  </div>
-                  <h4 className="text-lg font-bold text-white">
-                    Message Dispatched!
-                  </h4>
-                  <p className="text-xs text-gray-400">
-                    Thank you, Surajit will reach out back soon.
-                  </p>
-                </div>
-              )}
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.2 }}
+            variants={stagger}
+            className="lg:col-span-7"
+          >
+            <motion.div
+              variants={fadeUp}
+              className="p-6 sm:p-8 glass rounded-3xl border border-white/5 bg-gray-900/5 shadow-2xl relative overflow-hidden"
+            >
+              {/* Success overlay — a rare moment, so it earns a spring pop */}
+              <AnimatePresence>
+                {submitted && (
+                  <motion.div
+                    className="absolute inset-0 bg-gray-950/90 backdrop-blur-sm flex flex-col items-center justify-center space-y-3 z-20"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.25, ease: EASE_OUT }}
+                  >
+                    <motion.div
+                      className="w-12 h-12 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center"
+                      initial={{ opacity: 0, scale: reduce ? 1 : 0.5 }}
+                      animate={{
+                        opacity: 1,
+                        scale: 1,
+                        transition: reduce
+                          ? { duration: 0.25 }
+                          : { type: "spring", stiffness: 300, damping: 15, delay: 0.1 },
+                      }}
+                    >
+                      <Check className="w-6 h-6" />
+                    </motion.div>
+                    <h4 className="text-lg font-bold text-white">
+                      Message Dispatched!
+                    </h4>
+                    <p className="text-xs text-gray-400">
+                      Thank you, Surajit will reach out back soon.
+                    </p>
+                  </motion.div>
+                )}
+              </AnimatePresence>
 
               <form onSubmit={handleSubmit} className="space-y-6 text-left">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
@@ -217,16 +304,30 @@ export default function Contact() {
                   ></textarea>
                 </div>
 
-                <button
+                <motion.button
                   type="submit"
-                  className="w-full flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-accent-teal text-gray-900 font-semibold hover:bg-teal-400 hover:shadow-[0_0_15px_rgba(20,184,166,0.35)] transition-all duration-300 group"
+                  className="w-full flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-accent-teal text-gray-900 font-semibold hover:bg-teal-400 group"
+                  whileHover={
+                    hoverable
+                      ? {
+                          y: -1,
+                          transition: {
+                            duration: 0.15,
+                            ease: EASE_OUT,
+                          },
+                        }
+                      : undefined
+                  }
+                  whileTap={
+                    hoverable ? { scale: 0.98, transition: { duration: 0.1 } } : undefined
+                  }
                 >
-                  Send Message
-                  <Send className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </button>
+                  <span>Send Message</span>
+                  <Send className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                </motion.button>
               </form>
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
         </div>
 
         {/* Footer */}

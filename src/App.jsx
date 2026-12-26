@@ -1,4 +1,5 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
+import { MotionConfig } from "framer-motion";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import About from "./components/About";
@@ -14,17 +15,19 @@ function App() {
   }, []);
 
   return (
-    <div className="relative min-h-screen bg-bg-primary text-gray-100 overflow-x-hidden">
-      <Navbar />
-      <main>
-        <Hero />
-        <About />
-        <Skills />
-        <Projects />
-        <Terminal />
-        <Contact />
-      </main>
-    </div>
+    <MotionConfig reducedMotion="user">
+      <div className="relative min-h-screen bg-bg-primary text-gray-100 overflow-x-hidden">
+        <Navbar />
+        <main>
+          <Hero />
+          <About />
+          <Skills />
+          <Projects />
+          <Terminal />
+          <Contact />
+        </main>
+      </div>
+    </MotionConfig>
   );
 }
 

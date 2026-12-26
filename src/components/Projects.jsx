@@ -1,8 +1,21 @@
-import React from "react";
-import { Briefcase, ExternalLink, Code, CheckCircle } from "lucide-react";
+import { motion } from "framer-motion";
+import {
+  Briefcase,
+  ExternalLink,
+  Code,
+  CheckCircle,
+} from "lucide-react";
 import { GithubIcon } from "./BrandIcons";
+import {
+  fadeUp,
+  stagger,
+  EASE_OUT,
+  lift,
+  useHoverable,
+} from "../lib/motion";
 
 export default function Projects() {
+  const hoverable = useHoverable();
   const projects = [
     {
       title: "Chatrix",
@@ -69,6 +82,15 @@ export default function Projects() {
     },
   ];
 
+  const fromSide = (index) => ({
+    hidden: { opacity: 0, x: index % 2 === 1 ? 48 : -48 },
+    visible: {
+      opacity: 1,
+      x: 0,
+      transition: { duration: 0.7, ease: EASE_OUT },
+    },
+  });
+
   return (
     <section
       id="projects"
@@ -76,26 +98,46 @@ export default function Projects() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <div className="flex flex-col items-start text-left mb-16 space-y-3">
-          <div className="flex items-center gap-2 text-accent-teal text-sm font-semibold tracking-wider font-mono">
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.3 }}
+          variants={stagger}
+          className="flex flex-col items-start text-left mb-16 space-y-3"
+        >
+          <motion.div
+            variants={fadeUp}
+            className="flex items-center gap-2 text-accent-teal text-sm font-semibold tracking-wider font-mono"
+          >
             <Briefcase className="w-4 h-4" />
             <span>03 // FEATURED SHOWCASE</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
+          </motion.div>
+          <motion.h2
+            variants={fadeUp}
+            className="text-3xl sm:text-4xl font-bold text-white tracking-tight"
+          >
             My Featured Projects
-          </h2>
-          <div className="w-20 h-[3px] bg-accent-teal rounded-full"></div>
-        </div>
+          </motion.h2>
+          <motion.div
+            variants={fadeUp}
+            className="w-20 h-[3px] bg-accent-teal rounded-full"
+          ></motion.div>
+        </motion.div>
 
         {/* Projects List Mapping */}
         <div className="space-y-24">
           {projects.map((project, index) => (
-            <div
+            <motion.div
               key={index}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.2 }}
+              variants={stagger}
               className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center"
             >
               {/* Project Visual Preview (Browser Frame) */}
-              <div
+              <motion.div
+                variants={fromSide(index)}
                 className={`lg:col-span-6 relative ${
                   index % 2 === 1 ? "lg:order-2" : "order-2 lg:order-1"
                 }`}
@@ -103,7 +145,20 @@ export default function Projects() {
                 {/* Glowing Aura background */}
                 <div className="absolute inset-0 bg-gradient-to-tr from-accent-teal to-accent-violet opacity-15 blur-3xl -z-10 rounded-full"></div>
 
-                <div className="glass rounded-2xl overflow-hidden border border-white/10 shadow-2xl hover:scale-[1.02] transition-transform duration-500 group">
+                <motion.div
+                  whileHover={
+                    hoverable
+                      ? {
+                          scale: 1.02,
+                          transition: {
+                            duration: 0.35,
+                            ease: EASE_OUT,
+                          },
+                        }
+                      : undefined
+                  }
+                  className="glass rounded-2xl overflow-hidden border border-white/10 shadow-2xl group"
+                >
                   {/* Browser bar */}
                   <div className="flex items-center justify-between px-4 py-3 border-b border-white/5 bg-gray-950/80">
                     <div className="flex items-center gap-1.5">
@@ -119,18 +174,34 @@ export default function Projects() {
 
                   {/* Image Container */}
                   <div className="relative overflow-hidden aspect-[16/10] bg-gray-900 flex items-center justify-center">
-                    <img
+                    <motion.img
                       src={project.image}
                       alt={project.title}
-                      className="w-full h-full object-fill object-top transition-transform duration-700 group-hover:scale-105"
+                      initial="hidden"
+                      whileInView="visible"
+                      viewport={{ once: true, amount: 0.3 }}
+                      variants={{
+                        hidden: { scale: 1.08, opacity: 0.4 },
+                        visible: {
+                          scale: 1,
+                          opacity: 1,
+                          transition: {
+                            duration: 1,
+                            ease: EASE_OUT,
+                            delay: 0.25,
+                          },
+                        },
+                      }}
+                      className="w-full h-full object-fill object-top"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-gray-950/40 to-transparent"></div>
                   </div>
-                </div>
-              </div>
+                </motion.div>
+              </motion.div>
 
               {/* Project Details */}
-              <div
+              <motion.div
+                variants={fromSide(index)}
                 className={`lg:col-span-6 flex flex-col items-start text-left space-y-6 ${
                   index % 2 === 1 ? "lg:order-1" : "order-1 lg:order-2"
                 }`}
@@ -188,52 +259,72 @@ export default function Projects() {
                   {project.FrontendSource || project.BackendSource ? (
                     <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto">
                       {project.FrontendSource && (
-                        <a
+                        <motion.a
                           href={project.FrontendSource}
                           target="_blank"
                           rel="noreferrer"
-                          className="flex items-center justify-center gap-2 px-4 py-3 flex-1 sm:flex-initial rounded-xl border border-white/10 bg-white/5 text-white hover:bg-white/10 font-semibold text-sm transition-all duration-300 hover:border-white/20"
+                          className="flex items-center justify-center gap-2 px-4 py-3 flex-1 sm:flex-initial rounded-xl border border-white/10 bg-white/5 text-white hover:bg-white/10 font-semibold text-sm"
+                          whileHover={
+                            hoverable
+                              ? { ...lift(2), transition: lift(2).transition }
+                              : undefined
+                          }
                         >
                           <GithubIcon className="w-4 h-4" />
                           <span>Frontend Source</span>
-                        </a>
+                        </motion.a>
                       )}
                       {project.BackendSource && (
-                        <a
+                        <motion.a
                           href={project.BackendSource}
                           target="_blank"
                           rel="noreferrer"
-                          className="flex items-center justify-center gap-2 px-4 py-3 flex-1 sm:flex-initial rounded-xl border border-white/10 bg-white/5 text-white hover:bg-white/10 font-semibold text-sm transition-all duration-300 hover:border-white/20"
+                          className="flex items-center justify-center gap-2 px-4 py-3 flex-1 sm:flex-initial rounded-xl border border-white/10 bg-white/5 text-white hover:bg-white/10 font-semibold text-sm"
+                          whileHover={
+                            hoverable
+                              ? { ...lift(2), transition: lift(2).transition }
+                              : undefined
+                          }
                         >
                           <GithubIcon className="w-4 h-4" />
                           <span>Backend Source</span>
-                        </a>
+                        </motion.a>
                       )}
                     </div>
                   ) : (
-                    <a
+                    <motion.a
                       href={project.github}
                       target="_blank"
                       rel="noreferrer"
-                      className="flex items-center justify-center gap-2 px-5 py-3 w-full sm:w-auto rounded-xl border border-white/10 bg-white/5 text-white hover:bg-white/10 font-semibold text-sm transition-all duration-300 hover:border-white/20"
+                      className="flex items-center justify-center gap-2 px-5 py-3 w-full sm:w-auto rounded-xl border border-white/10 bg-white/5 text-white hover:bg-white/10 font-semibold text-sm"
+                      whileHover={
+                        hoverable
+                          ? { ...lift(2), transition: lift(2).transition }
+                          : undefined
+                      }
                     >
                       <GithubIcon className="w-4 h-4" />
                       <span>Source Code</span>
-                    </a>
+                    </motion.a>
                   )}
 
-                  <a
+                  <motion.a
                     href={project.live}
                     target="_blank"
                     rel="noreferrer"
-                    className="flex items-center justify-center gap-2 px-5 py-3 w-full sm:w-auto rounded-xl bg-accent-teal text-gray-900 font-semibold text-sm hover:bg-teal-400 transition-all duration-300 hover:shadow-[0_0_15px_rgba(20,184,166,0.3)]"
+                    className="flex items-center justify-center gap-2 px-5 py-3 w-full sm:w-auto rounded-xl bg-accent-teal text-gray-900 font-semibold text-sm hover:bg-teal-400"
+                    whileHover={
+                      hoverable
+                        ? { ...lift(2), transition: lift(2).transition }
+                        : undefined
+                    }
                   >
                     <span>Live Site</span>
                     <ExternalLink className="w-4 h-4" />
-                  </a>
+                  </motion.a>
                 </div>
-              </div>
-            </div>
+              </motion.div>
+            </motion.div>
           ))}
         </div>
       </div>

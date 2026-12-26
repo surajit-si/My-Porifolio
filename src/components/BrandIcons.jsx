@@ -1,5 +1,3 @@
-import React from 'react';
-
 export const GithubIcon = ({ className, ...props }) => (
   <svg
     viewBox="0 0 24 24"

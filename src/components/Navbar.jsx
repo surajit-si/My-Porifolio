@@ -1,42 +1,64 @@
-import React, { useState, useEffect } from 'react';
-import { Menu, X, Code2 } from 'lucide-react';
+import { useState, useEffect } from "react";
+import {
+  motion,
+  AnimatePresence,
+  useReducedMotion,
+} from "framer-motion";
+import { Menu, X, Code2 } from "lucide-react";
+import { EASE_OUT, useHoverable } from "../lib/motion";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const hoverable = useHoverable();
+  const reduce = useReducedMotion();
 
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 20) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-      }
+      setScrolled(window.scrollY > 20);
     };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const navLinks = [
-    { name: 'Home', href: '#home' },
-    { name: 'About', href: '#about' },
-    { name: 'Skills', href: '#skills' },
-    { name: 'Projects', href: '#projects' },
-    { name: 'Console', href: '#console' },
-    { name: 'Contact', href: '#contact' },
+    { name: "Home", href: "#home" },
+    { name: "About", href: "#about" },
+    { name: "Skills", href: "#skills" },
+    { name: "Projects", href: "#projects" },
+    { name: "Console", href: "#console" },
+    { name: "Contact", href: "#contact" },
   ];
 
+  const menuMotion = {
+    initial: { opacity: 0, y: reduce ? 0 : -16 },
+    animate: { opacity: 1, y: 0 },
+    exit: { opacity: 0, y: reduce ? 0 : -12 },
+  };
+
   return (
-    <nav className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
-      scrolled 
-        ? 'glass-nav py-3' 
-        : 'bg-transparent py-5'
-    }`}>
+    <motion.nav
+      initial={{ opacity: 0, y: reduce ? 0 : -24 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.6, ease: EASE_OUT }}
+      className={`fixed top-0 left-0 w-full z-50 ${
+        scrolled ? "glass-nav py-3" : "bg-transparent py-5"
+      }`}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
           {/* Logo */}
           <a href="#home" className="flex items-center gap-2 text-white font-mono font-bold text-xl group">
-            <Code2 className="w-6 h-6 text-accent-teal transition-transform group-hover:rotate-12" />
+            <motion.span
+              className="text-accent-teal"
+              whileHover={
+                hoverable
+                  ? { rotate: 12, transition: { duration: 0.2, ease: EASE_OUT } }
+                  : undefined
+              }
+            >
+              <Code2 className="w-6 h-6" />
+            </motion.span>
             <span className="bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">
               Surajit
             </span>
@@ -68,37 +90,61 @@ export default function Navbar() {
             <button
               onClick={() => setIsOpen(!isOpen)}
               className="text-gray-400 hover:text-white p-2 focus:outline-none"
+              aria-label={isOpen ? "Close menu" : "Open menu"}
+              aria-expanded={isOpen}
             >
-              {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.span
+                  key={isOpen ? "x" : "menu"}
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.8 }}
+                  transition={{ duration: 0.15, ease: EASE_OUT }}
+                >
+                  {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+                </motion.span>
+              </AnimatePresence>
             </button>
           </div>
         </div>
       </div>
 
-      {/* Mobile Menu */}
-      <div className={`md:hidden absolute w-full transition-all duration-300 ease-in-out ${
-        isOpen ? 'opacity-100 translate-y-0 visible' : 'opacity-0 -translate-y-4 invisible'
-      }`}>
-        <div className="px-4 pt-2 pb-6 space-y-3 glass mt-2 mx-4 rounded-2xl shadow-xl">
-          {navLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              onClick={() => setIsOpen(false)}
-              className="block px-3 py-2.5 rounded-lg text-base font-medium text-gray-300 hover:text-white hover:bg-white/5 transition-all duration-200"
-            >
-              {link.name}
-            </a>
-          ))}
-          <a
-            href="#contact"
-            onClick={() => setIsOpen(false)}
-            className="block text-center px-4 py-3 rounded-xl border border-accent-teal/30 text-accent-teal font-medium hover:bg-accent-teal hover:text-white transition-all duration-300"
+      {/* Mobile Menu — slides from the trigger, exits the same way */}
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            className="md:hidden absolute w-full pt-2 mx-4"
+            initial={menuMotion.initial}
+            animate={menuMotion.animate}
+            exit={menuMotion.exit}
+            transition={{ duration: 0.25, ease: EASE_OUT }}
           >
-            Hire Me
-          </a>
-        </div>
-      </div>
-    </nav>
+            <div className="px-4 pb-6 space-y-3 glass rounded-2xl shadow-xl">
+              {navLinks.map((link, i) => (
+                <motion.a
+                  key={link.name}
+                  href={link.href}
+                  onClick={() => setIsOpen(false)}
+                  initial={{ opacity: 0, x: reduce ? 0 : -12 }}
+                  animate={{ opacity: 1, x: 0, transition: { delay: 0.05 + i * 0.03 } }}
+                  className="block px-3 py-2.5 rounded-lg text-base font-medium text-gray-300 hover:text-white hover:bg-white/5 transition-colors duration-200"
+                >
+                  {link.name}
+                </motion.a>
+              ))}
+              <motion.a
+                href="#contact"
+                onClick={() => setIsOpen(false)}
+                initial={{ opacity: 0, x: reduce ? 0 : -12 }}
+                animate={{ opacity: 1, x: 0, transition: { delay: 0.05 + navLinks.length * 0.03 } }}
+                className="block text-center px-4 py-3 rounded-xl border border-accent-teal/30 text-accent-teal font-medium hover:bg-accent-teal hover:text-white transition-colors duration-300"
+              >
+                Hire Me
+              </motion.a>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </motion.nav>
   );
 }

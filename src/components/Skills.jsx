@@ -1,7 +1,15 @@
-import React from "react";
+import { motion } from "framer-motion";
 import { Layers, Database, Compass, CheckCircle } from "lucide-react";
+import {
+  fadeUp,
+  stagger,
+  EASE_OUT,
+  lift,
+  useHoverable,
+} from "../lib/motion";
 
 export default function Skills() {
+  const hoverable = useHoverable();
   const skillCategories = [
     {
       title: "Frontend Tech",
@@ -40,27 +48,62 @@ export default function Skills() {
     },
   ];
 
+  const bar = (level, delay) => ({
+    initial: { scaleX: 0 },
+    whileInView: { scaleX: 1 },
+    viewport: { once: true, amount: 0.6 },
+    transition: { duration: 0.9, ease: EASE_OUT, delay },
+    style: { transformOrigin: "left", width: level },
+  });
+
   return (
     <section id="skills" className="py-24 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <div className="flex flex-col items-start text-left mb-16 space-y-3">
-          <div className="flex items-center gap-2 text-accent-teal text-sm font-semibold tracking-wider font-mono">
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.3 }}
+          variants={stagger}
+          className="flex flex-col items-start text-left mb-16 space-y-3"
+        >
+          <motion.div
+            variants={fadeUp}
+            className="flex items-center gap-2 text-accent-teal text-sm font-semibold tracking-wider font-mono"
+          >
             <Layers className="w-4 h-4" />
             <span>02 // SKILLS & TECH</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
+          </motion.div>
+          <motion.h2
+            variants={fadeUp}
+            className="text-3xl sm:text-4xl font-bold text-white tracking-tight"
+          >
             My Toolbox & Tech Stack
-          </h2>
-          <div className="w-20 h-[3px] bg-accent-teal rounded-full"></div>
-        </div>
+          </motion.h2>
+          <motion.div
+            variants={fadeUp}
+            className="w-20 h-[3px] bg-accent-teal rounded-full"
+          ></motion.div>
+        </motion.div>
 
         {/* Categories Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.15 }}
+          variants={stagger}
+          className="grid grid-cols-1 md:grid-cols-3 gap-8"
+        >
           {skillCategories.map((category, idx) => (
-            <div
+            <motion.div
               key={idx}
-              className="p-6 glass rounded-2xl border border-white/5 bg-gray-900/10 flex flex-col space-y-6 hover-glow transition-all duration-300"
+              variants={fadeUp}
+              whileHover={
+                hoverable
+                  ? { ...lift(4), transition: lift(4).transition }
+                  : undefined
+              }
+              className="p-6 glass rounded-2xl border border-white/5 bg-gray-900/10 flex flex-col space-y-6 hover-glow"
             >
               {/* Category Title */}
               <div className="flex items-center gap-3 border-b border-white/5 pb-4">
@@ -85,19 +128,19 @@ export default function Skills() {
                         {skill.level}
                       </span>
                     </div>
-                    {/* Visual Progress Bar */}
+                    {/* Visual Progress Bar — filled with scaleX so only transform runs */}
                     <div className="w-full h-1.5 bg-gray-950 rounded-full overflow-hidden">
-                      <div
-                        className="h-full bg-gradient-to-r from-accent-teal to-accent-violet rounded-full transition-all duration-1000"
-                        style={{ width: skill.level }}
-                      ></div>
+                      <motion.div
+                        {...bar(skill.level, 0.15 + sIdx * 0.06)}
+                        className="h-full bg-gradient-to-r from-accent-teal to-accent-violet rounded-full"
+                      ></motion.div>
                     </div>
                   </div>
                 ))}
               </div>
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );

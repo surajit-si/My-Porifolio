@@ -1,7 +1,9 @@
-import React from "react";
+import { motion } from "framer-motion";
 import { User, ShieldAlert, Cpu, Heart, CheckCircle2 } from "lucide-react";
+import { fadeUp, stagger, lift, useHoverable } from "../lib/motion";
 
 export default function About() {
+  const hoverable = useHoverable();
   const qualities = [
     {
       icon: <Cpu className="w-5 h-5 text-accent-teal" />,
@@ -32,43 +34,67 @@ export default function About() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <div className="flex flex-col items-start text-left mb-16 space-y-3">
-          <div className="flex items-center gap-2 text-accent-teal text-sm font-semibold tracking-wider font-mono">
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.3 }}
+          variants={stagger}
+          className="flex flex-col items-start text-left mb-16 space-y-3"
+        >
+          <motion.div
+            variants={fadeUp}
+            className="flex items-center gap-2 text-accent-teal text-sm font-semibold tracking-wider font-mono"
+          >
             <User className="w-4 h-4" />
             <span>01 // ABOUT ME</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
+          </motion.div>
+          <motion.h2
+            variants={fadeUp}
+            className="text-3xl sm:text-4xl font-bold text-white tracking-tight"
+          >
             Building Digital Products With Purpose
-          </h2>
-          <div className="w-20 h-[3px] bg-accent-teal rounded-full"></div>
-        </div>
+          </motion.h2>
+          <motion.div
+            variants={fadeUp}
+            className="w-20 h-[3px] bg-accent-teal rounded-full"
+          ></motion.div>
+        </motion.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           {/* Story Content */}
-          <div className="lg:col-span-6 flex flex-col space-y-6 text-left">
-            <h3 className="text-2xl font-bold text-white">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.3 }}
+            variants={stagger}
+            className="lg:col-span-6 flex flex-col space-y-6 text-left"
+          >
+            <motion.h3 variants={fadeUp} className="text-2xl font-bold text-white">
               Who is Surajit Si?
-            </h3>
+            </motion.h3>
 
-            <p className="text-gray-400 leading-relaxed text-base">
+            <motion.p variants={fadeUp} className="text-gray-400 leading-relaxed text-base">
               I am a dedicated Full Stack Web Developer Focused on Backend who
               loves creating beautiful web applications that solve real-world
               problems. My journey into programming started from a deep
               curiosity about how digital interfaces work, which quickly grew
               into a passion for complete stack development.
-            </p>
+            </motion.p>
 
-            <p className="text-gray-400 leading-relaxed text-base">
+            <motion.p variants={fadeUp} className="text-gray-400 leading-relaxed text-base">
               I spend my time structuring RESTful APIs, optimizing MongoDB
               queries, and designing responsive React interfaces.
               {/*  I believe that
               standard templates can feel robotic; instead, I prioritize custom,
               premium experiences tailored specifically to the project's vision. */}
-            </p>
+            </motion.p>
 
-            <div className="p-5 glass rounded-xl border border-white/5 bg-white/5 space-y-4">
+            <motion.div
+              variants={fadeUp}
+              className="p-5 glass rounded-xl border border-white/5 bg-white/5 space-y-4"
+            >
               <div className="flex items-center gap-3">
-                <div className="w-2.5 h-2.5 rounded-full bg-accent-teal animate-ping"></div>
+                <div className="w-2.5 h-2.5 rounded-full bg-accent-teal animate-ping motion-reduce:animate-none"></div>
                 <h4 className="font-semibold text-white text-sm font-mono">
                   My Development Core Philosophy
                 </h4>
@@ -79,15 +105,25 @@ export default function About() {
                 development bridges functional engineering with high-fidelity
                 design."
               </p>
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
 
           {/* Qualities Grid */}
-          <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.2 }}
+            variants={stagger}
+            className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-6"
+          >
             {qualities.map((item, idx) => (
-              <div
+              <motion.div
                 key={idx}
-                className="p-6 glass rounded-2xl border border-white/5 bg-gray-900/10 hover-glow transition-all duration-300 flex flex-col items-start text-left space-y-3"
+                variants={fadeUp}
+                whileHover={
+                  hoverable ? { ...lift(4), transition: lift(4).transition } : undefined
+                }
+                className="p-6 glass rounded-2xl border border-white/5 bg-gray-900/10 hover-glow flex flex-col items-start text-left space-y-3"
               >
                 <div className="p-3 rounded-xl bg-white/5 border border-white/10">
                   {item.icon}
@@ -98,9 +134,9 @@ export default function About() {
                 <p className="text-sm text-gray-400 leading-relaxed">
                   {item.desc}
                 </p>
-              </div>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

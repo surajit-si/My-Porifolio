@@ -1,0 +1,7 @@
+{
+  "enabledPlugins": {
+    "taste-skill@taste-skill": true,
+    "emil@emilkowalski": true,
+    "superpowers@claude-plugins-official": true
+  }
+}
